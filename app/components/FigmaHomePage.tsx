@@ -33,7 +33,7 @@ const imgLine54 = "https://www.figma.com/api/mcp/asset/1985b3ef-615d-4522-b901-4
 
 export default function FigmaHomePage() {
   return (
-    <div className="bg-[#f6f6f5] relative size-full overflow-hidden">
+    <div className="bg-[#f6f6f5] relative w-full h-[5721px]">
       {/* Hero & top navigation */}
       <div className="absolute h-[468px] right-[490px] top-[4571px] w-[360px]">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
