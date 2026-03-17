@@ -17,18 +17,18 @@ const navLinks = [
 ];
 
 const hospitalityCollections = [
-  { label: "Essence", href: "/hospitality/essence" },
-  { label: "Hampton", href: "/hospitality/hampton" },
-  { label: "Atelier", href: "/hospitality/atelier" },
-  { label: "Baroness", href: "/hospitality/baroness" },
-  { label: "Beaulieu", href: "/hospitality/beaulieu" },
+  { label: "Essence", href: "/hospitality/porcelain/essence" },
+  { label: "Hampton", href: "/hospitality/porcelain/hampton" },
+  { label: "Atelier", href: "/hospitality/porcelain/atelier" },
+  { label: "Baroness", href: "/hospitality/porcelain/baroness" },
+  { label: "Beaulieu", href: "/hospitality/porcelain/beaulieu" },
 ];
 
 const hospitalityMaterials = [
-  { label: "Porcelain", href: "/hospitality/collections" },
-  { label: "Bone China", href: "/hospitality/collections" },
-  { label: "Fine China", href: "/hospitality/collections" },
-  { label: "Maxadura", href: "/hospitality/collections" },
+  { label: "Porcelain", href: "/hospitality/porcelain" },
+  { label: "Bone China", href: "/hospitality/bone-china" },
+  { label: "Fine China", href: "/hospitality/fine-china" },
+  { label: "Maxadura", href: "/hospitality/maxadura" },
 ];
 
 export default function Header() {
@@ -145,16 +145,17 @@ export default function Header() {
       <div
         className={`fixed top-0 left-0 h-full w-screen z-[45] transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]
           ${menuOpen && submenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+        style={menuOpen && submenuOpen ? { paddingLeft: "28vw" } : undefined}
         onMouseLeave={() => {
           setSubmenuOpen(false);
           setHoveredItem(null);
         }}
       >
-        <div className="h-full w-full backdrop-blur-[99.3px]">
-          <div className="flex gap-[80px] pt-[114px] pl-[486px] pr-[60px]">
+        <div className="h-full w-full bg-[#EAE8E5E5] backdrop-blur-[99.3px]">
+          <div className="flex gap-[80px] pt-[114px] pl-[104px] pr-[60px]">
             {/* Collections */}
             <div className="flex flex-col">
-              <p className="text-[22px] font-extralight leading-[89px] text-charcoal">
+              <p className="text-[16px] min-[1600px]:text-[22px] font-extralight leading-[40px] min-[1600px]:leading-[89px] text-charcoal">
                 Collection
               </p>
               <nav className="flex flex-col">
@@ -162,7 +163,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`text-[18px] leading-[89px] text-charcoal transition-opacity hover:opacity-70 ${
+                    className={`text-[14px] min-[1600px]:text-[18px] leading-[40px] min-[1600px]:leading-[89px] text-charcoal transition-opacity hover:opacity-70 ${
                       i === 0 ? "font-light" : "font-extralight"
                     }`}
                     onClick={closeAll}
@@ -175,7 +176,7 @@ export default function Header() {
 
             {/* Materials */}
             <div className="flex flex-col">
-              <p className="text-[22px] font-extralight leading-[89px] text-charcoal">
+              <p className="text-[16px] min-[1600px]:text-[22px] font-extralight leading-[40px] min-[1600px]:leading-[89px] text-charcoal">
                 Materials
               </p>
               <nav className="flex flex-col">
@@ -183,7 +184,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="text-[18px] font-extralight leading-[89px] text-charcoal transition-opacity hover:opacity-70"
+                    className="text-[14px] min-[1600px]:text-[18px] font-extralight leading-[40px] min-[1600px]:leading-[89px] text-charcoal transition-opacity hover:opacity-70"
                     onClick={closeAll}
                   >
                     {item.label}
@@ -197,7 +198,7 @@ export default function Header() {
 
       {/* Main Menu Panel (higher z-index, slides from left) */}
       <div
-        className={`fixed top-0 left-0 h-full w-[383px] bg-beige z-50 transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]
+        className={`fixed top-0 left-0 h-full w-[28vw] bg-beige z-50 transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]
           ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         {/* Close button */}
@@ -219,7 +220,7 @@ export default function Header() {
 
         {/* Nav Links */}
         <nav
-          className="flex flex-col px-[160px] pt-[55px]"
+          className="flex flex-col px-[100px] min-[1600px]:px-[160px]  pt-[55px]"
           onMouseLeave={handleMenuMouseLeave}
         >
           {navLinks.map((link) => {
@@ -239,7 +240,7 @@ export default function Header() {
 
                 <Link
                   href={link.href}
-                  className={`relative flex items-center text-[22px] leading-[70px] text-charcoal transition-all duration-200 hover:opacity-70 ${
+                  className={`group relative flex items-center text-[18px] min-[1600px]:text-[22px] leading-[50px] min-[1600px]:leading-[70px] text-charcoal transition-all duration-200 hover:opacity-70 ${
                     isHovered && isHospitality
                       ? "font-light"
                       : "font-extralight"
@@ -248,14 +249,17 @@ export default function Header() {
                 >
                   <span>{link.label}</span>
 
-                  {/* Arrow for submenu items */}
-                  {isHospitality && isHovered && (
+                  {isHospitality && (
                     <svg
                       width="25"
                       height="8"
                       viewBox="0 0 25 8"
                       fill="none"
-                      className="ml-auto opacity-0 animate-[fadeSlideIn_0.3s_ease_forwards]"
+                      className={`ml-auto transition-all duration-300 ease-out ${
+                        isHovered
+                          ? "opacity-100 translate-x-0"
+                          : "opacity-40 -translate-x-1"
+                      }`}
                     >
                       <line x1="0" y1="4" x2="23" y2="4" stroke="#1a1a1a" strokeWidth="0.8" />
                       <line x1="18" y1="1" x2="24" y2="4" stroke="#1a1a1a" strokeWidth="0.8" />
