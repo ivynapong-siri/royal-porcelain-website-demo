@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useCallback, useState } from "react";
 import type { Product } from "./ProductCard";
+import { useWishlist } from "../../context/WishlistContext";
 
 interface ProductModalProps {
   isOpen: boolean;
@@ -18,6 +19,23 @@ export default function ProductModal({
   collectionName,
 }: ProductModalProps) {
   const [activeThumb, setActiveThumb] = useState(0);
+  const { toggleItem, isInWishlist } = useWishlist();
+
+  const wishlisted = product ? isInWishlist(product.id) : false;
+
+  const handleWishlistToggle = () => {
+    if (!product) return;
+    toggleItem({
+      id: product.id,
+      name: product.name,
+      sku: product.sku,
+      dimensions: product.dimensions,
+      image: product.image,
+      category: product.category,
+      material: product.material,
+      collection: collectionName,
+    });
+  };
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -136,22 +154,30 @@ export default function ProductModal({
 
           {/* Action buttons */}
           <div className="mt-[40px] flex gap-[7px]">
-            <button className="flex h-[63px] w-[259px] items-center justify-center gap-[10px] border border-charcoal/20 transition-opacity hover:opacity-70 cursor-pointer">
+            <button
+              onClick={handleWishlistToggle}
+              className="flex h-[63px] w-[259px] items-center justify-center gap-[10px] border border-charcoal/20 transition-all hover:opacity-70 cursor-pointer"
+            >
               <svg width="15" height="13" viewBox="0 0 15 13" fill="none">
-                <path d="M7.5 12L1.5 6.5C0 5 0 2.5 1.5 1.5C3 0.5 5 0.5 6.5 2L7.5 3L8.5 2C10 0.5 12 0.5 13.5 1.5C15 2.5 15 5 13.5 6.5L7.5 12Z" stroke="#1a1a1a" strokeWidth="0.8" />
+                <path
+                  d="M7.5 12L1.5 6.5C0 5 0 2.5 1.5 1.5C3 0.5 5 0.5 6.5 2L7.5 3L8.5 2C10 0.5 12 0.5 13.5 1.5C15 2.5 15 5 13.5 6.5L7.5 12Z"
+                  stroke="#1a1a1a"
+                  strokeWidth="0.8"
+                  fill={wishlisted ? "#1A1A1A" : "none"}
+                />
               </svg>
               <span className="text-[13px] font-light text-charcoal">
-                Add to Wishlist
+                {wishlisted ? "Added to Wishlist" : "Add to Wishlist"}
               </span>
             </button>
-            <button className="flex h-[63px] w-[229px] items-center justify-center gap-[10px] border border-charcoal/20 transition-opacity hover:opacity-70 cursor-pointer">
+            <a href="/contact" className="flex h-[63px] w-[229px] items-center justify-center gap-[10px] border border-charcoal/20 transition-opacity hover:opacity-70 cursor-pointer">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M18 14v4H2v-4M5 8l5 5 5-5M10 2v11" stroke="#1a1a1a" strokeWidth="0.8" />
               </svg>
               <span className="text-[13px] font-light text-charcoal">
                 Contact us
               </span>
-            </button>
+            </a>
           </div>
 
           {/* Download Catalogue */}

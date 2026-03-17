@@ -3,11 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
+import { useWishlist } from "../context/WishlistContext";
+
+const DARK_HEADER_ROUTES = ["/wishlist"];
 
 const navLinks = [
   { label: "Home", href: "/", hasSubmenu: false },
   { label: "Hospitality", href: "/hospitality", hasSubmenu: true },
-  { label: "Retail", href: "#", hasSubmenu: false },
+  { label: "Retail", href: "/hospitality/coming-soon", hasSubmenu: false },
   { label: "Private labels", href: "/private-labels", hasSubmenu: false },
   { label: "About us", href: "/about", hasSubmenu: false },
   { label: "Inspirations", href: "/inspirations", hasSubmenu: false },
@@ -35,6 +39,22 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const { items: wishlistItems } = useWishlist();
+  const hasWishlistItems = wishlistItems.length > 0;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isPageDark = DARK_HEADER_ROUTES.includes(pathname);
+  const isDark = isPageDark || scrolled;
+  const strokeColor = isDark ? "#1A1A1A" : "white";
+  const textColor = isDark ? "text-charcoal" : "text-white";
 
   const closeAll = useCallback(() => {
     setMenuOpen(false);
@@ -81,7 +101,14 @@ export default function Header() {
   return (
     <>
       {/* Header Bar */}
-      <header className="absolute top-0 left-0 right-0 z-30">
+      <header
+        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-500 ${
+          scrolled
+            ? "bg-[#f6f6f5]/60 backdrop-blur-[40px] shadow-[0_1px_0_0_rgba(0,0,0,0.04),0_4px_20px_-4px_rgba(0,0,0,0.06)]"
+            : ""
+        }`}
+        style={scrolled ? { WebkitBackdropFilter: "blur(40px) saturate(1.4)", backdropFilter: "blur(40px) saturate(1.4)" } : undefined}
+      >
         <div className="mx-auto flex h-[104px] max-w-[1366px] items-center justify-between px-[160px]">
           <button
             className="flex items-center gap-[10px] cursor-pointer"
@@ -89,47 +116,66 @@ export default function Header() {
             aria-label="Open menu"
           >
             <svg width="19" height="10" viewBox="0 0 19 10" fill="none">
-              <line y1="1" x2="19" y2="1" stroke="white" strokeWidth="1" />
-              <line y1="9" x2="19" y2="9" stroke="white" strokeWidth="1" />
+              <line y1="1" x2="19" y2="1" stroke={strokeColor} strokeWidth="1" />
+              <line y1="9" x2="19" y2="9" stroke={strokeColor} strokeWidth="1" />
             </svg>
-            <span className="text-[16px] font-light leading-normal text-white">
+            <span className={`text-[16px] font-light leading-normal ${textColor}`}>
               Menu
             </span>
           </button>
 
-          <Link href="/" className="absolute left-1/2 top-[14px] -translate-x-1/2">
-            <Image
-              src="/images/logo-white.png"
-              alt="Royal Porcelain"
-              width={201}
-              height={75}
-              className="object-contain"
-              priority
-            />
+          <Link href="/" className="absolute left-1/2 top-[24px] -translate-x-1/2 -translate-y-[50px]">
+            {isDark ? (
+              <Image
+                src="/images/logo-dark.png"
+                alt="Royal Porcelain"
+                width={220}
+                height={55}
+                className="object-contain"
+                priority
+              />
+            ) : (
+              <Image
+                src="/images/logo-white.png"
+                alt="Royal Porcelain"
+                width={220}
+                height={55}
+                className="object-contain"
+                priority
+              />
+            )}
           </Link>
 
           <div className="flex items-center gap-[15px]">
             <button aria-label="Account" className="cursor-pointer">
               <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                <circle cx="15" cy="10" r="5" stroke="white" strokeWidth="1" />
-                <path d="M5 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" strokeWidth="1" fill="none" />
+                <circle cx="15" cy="10" r="5" stroke={strokeColor} strokeWidth="1" />
+                <path d="M5 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke={strokeColor} strokeWidth="1" fill="none" />
               </svg>
             </button>
             <button aria-label="Cart" className="cursor-pointer">
               <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                <path d="M8 10h14l-2 12H10L8 10z" stroke="white" strokeWidth="1" fill="none" />
-                <line x1="8" y1="10" x2="6" y2="5" stroke="white" strokeWidth="1" />
+                <path d="M8 10h14l-2 12H10L8 10z" stroke={strokeColor} strokeWidth="1" fill="none" />
+                <line x1="8" y1="10" x2="6" y2="5" stroke={strokeColor} strokeWidth="1" />
               </svg>
             </button>
-            <button aria-label="Wishlist" className="cursor-pointer">
-              <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                <path d="M15 25s-8-5.5-8-11a5 5 0 0 1 8-3.5A5 5 0 0 1 23 14c0 5.5-8 11-8 11z" stroke="white" strokeWidth="1" fill="none" />
+            <Link
+              href="/wishlist"
+              aria-label="Wishlist"
+              className={`relative flex items-center justify-center cursor-pointer ${
+                hasWishlistItems
+                  ? `w-[34px] h-[34px] border-[1.5px] rounded-[4px] ${isDark ? "border-charcoal" : "border-white"}`
+                  : ""
+              }`}
+            >
+              <svg width="20" height="20" viewBox="0 0 30 30" fill={hasWishlistItems ? strokeColor : "none"}>
+                <path d="M15 25s-8-5.5-8-11a5 5 0 0 1 8-3.5A5 5 0 0 1 23 14c0 5.5-8 11-8 11z" stroke={strokeColor} strokeWidth="1" />
               </svg>
-            </button>
+            </Link>
             <button aria-label="Search" className="cursor-pointer">
               <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
-                <circle cx="13" cy="13" r="7" stroke="white" strokeWidth="1" />
-                <line x1="18" y1="18" x2="25" y2="25" stroke="white" strokeWidth="1" />
+                <circle cx="13" cy="13" r="7" stroke={strokeColor} strokeWidth="1" />
+                <line x1="18" y1="18" x2="25" y2="25" stroke={strokeColor} strokeWidth="1" />
               </svg>
             </button>
           </div>

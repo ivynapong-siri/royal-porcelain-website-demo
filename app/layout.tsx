@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { WishlistProvider } from "./context/WishlistContext";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,9 +24,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
-        <Header />
-        <main className="overflow-x-hidden">{children}</main>
-        <Footer />
+        <WishlistProvider>
+          <Header />
+          <main className="overflow-x-hidden">{children}</main>
+          <Footer />
+        </WishlistProvider>
       </body>
     </html>
   );

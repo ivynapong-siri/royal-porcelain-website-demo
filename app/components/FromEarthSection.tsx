@@ -4,30 +4,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-const materials = [
+const collections = [
   {
-    name: "Porcelain",
+    name: "Essence",
+    slug: "essence",
+    material: "porcelain",
+    image: "/images/collection-essence.jpg",
+    description:
+      "A refined collection that captures the essence of modern dining. Clean lines and subtle curves create a timeless silhouette suited for both intimate and grand occasions.",
+  },
+  {
+    name: "Hampton",
+    slug: "hampton",
+    material: "porcelain",
     image: "/images/collection-hampton.jpg",
     description:
-      "Porcelain is the foundation of everything we make. Fired at extreme temperatures, it achieves a density and clarity that no other ceramic body can match — pure, strong, and unmistakably refined.",
+      "Inspired by coastal elegance, Hampton brings warmth and sophistication to any professional setting. Its organic textures evoke nature's quiet beauty.",
   },
   {
-    name: "Bone China",
+    name: "Atelier",
+    slug: "atelier",
+    material: "porcelain",
     image: "/images/collection-atelier.jpg",
     description:
-      "Bone China brings warmth into the equation. Its natural translucency gives it a human quality — elegant to look at, comfortable to hold, strong beyond its appearance. It balances refinement with reassurance, making it equally suited to formal settings and everyday rituals.",
+      "Artisan-crafted character meets professional durability. Each piece in the Atelier collection balances artistry with enduring quality.",
   },
   {
-    name: "Fine China",
+    name: "Baroness",
+    slug: "baroness",
+    material: "porcelain",
     image: "/images/collection-baroness.jpg",
     description:
-      "Fine China offers a delicate balance between lightness and resilience. Its smooth, luminous surface provides an ideal canvas for subtle glazes and detailed decoration — refined enough for fine dining, durable enough for daily service.",
+      "Bold and distinguished, Baroness embodies regal refinement. Designed for the most discerning establishments that demand presence and permanence.",
   },
   {
-    name: "Maxadura",
+    name: "Beaulieu",
+    slug: "beaulieu",
+    material: "porcelain",
     image: "/images/collection-beaulieu.jpg",
     description:
-      "Maxadura is our most advanced body — engineered for ultra-durability without compromising on aesthetics. Purpose-built for high-volume hospitality environments where performance and presentation must coexist.",
+      "Graceful proportions and delicate details define Beaulieu, a collection rooted in French artisanal tradition and timeless sophistication.",
   },
 ];
 
@@ -63,18 +79,18 @@ export default function FromEarthSection() {
         className="flex gap-[20px] overflow-x-auto scrollbar-hide"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
-        {materials.map((material, index) => (
-          <div
-            key={material.name}
-            className="shrink-0 w-[487px]"
+        {collections.map((collection, index) => (
+          <Link
+            key={collection.name}
+            href={`/hospitality/${collection.material}/${collection.slug}`}
+            className="shrink-0 w-[487px] block"
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
           >
-            {/* Image */}
             <div className="relative w-[487px] h-[487px] overflow-hidden cursor-pointer">
               <Image
-                src={material.image}
-                alt={material.name}
+                src={collection.image}
+                alt={collection.name}
                 fill
                 className={`object-cover transition-transform duration-700 ease-out ${
                   hoveredIndex === index ? "scale-105" : "scale-100"
@@ -82,7 +98,6 @@ export default function FromEarthSection() {
               />
             </div>
 
-            {/* Hover Content Panel */}
             <div
               className={`overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
                 hoveredIndex === index
@@ -92,15 +107,14 @@ export default function FromEarthSection() {
             >
               <div className="bg-porcelain px-[26px] py-[27px] h-[224px] flex flex-col">
                 <h3 className="text-[24px] font-extralight leading-[34px] text-charcoal mb-[16px]">
-                  {material.name}
+                  {collection.name}
                 </h3>
                 <p className="text-[16px] font-light leading-[22px] text-charcoal max-w-[427px]">
-                  {material.description}
+                  {collection.description}
                 </p>
               </div>
             </div>
 
-            {/* Name (visible when NOT hovered) */}
             <div
               className={`transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
                 hoveredIndex === index
@@ -109,16 +123,16 @@ export default function FromEarthSection() {
               }`}
             >
               <h3 className="text-[24px] font-extralight leading-[34px] text-charcoal px-[20px] pt-[22px]">
-                {material.name}
+                {collection.name}
               </h3>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 
       {/* Bottom: View All + Arrows */}
       <div className="px-[160px] mt-[60px] flex items-center justify-between">
-        <Link href="#" className="btn-outline-dark">
+        <Link href="/hospitality" className="btn-outline-dark">
           View all
         </Link>
 
